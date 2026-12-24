@@ -11,6 +11,25 @@ app = Flask(__name__)
 model = joblib.load("model/fake_job_model.pkl")
 
 
+# Initialize database and create table
+def initialize_database():
+
+    connection = sqlite3.connect("job_detection.db")
+    cursor = connection.cursor()
+
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS prediction_history (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            job_text TEXT NOT NULL,
+            result TEXT NOT NULL,
+            score REAL NOT NULL
+        )
+    """)
+
+    connection.commit()
+    connection.close()
+
+
 # Save prediction into database
 def save_prediction(job_text, result, score):
 
@@ -45,7 +64,6 @@ def home():
 
         if job_text:
 
-            # Machine learning prediction
             prediction = model.predict([job_text])[0]
 
             probabilities = model.predict_proba([job_text])[0]
@@ -54,14 +72,12 @@ def home():
 
                 result = "Potentially Fraudulent Job"
                 result_class = "fraud"
-
                 score = round(probabilities[1] * 100, 2)
 
             else:
 
                 result = "Likely Legitimate Job"
                 result_class = "legitimate"
-
                 score = round(probabilities[0] * 100, 2)
 
             # Explainable AI analysis
@@ -116,20 +132,25 @@ def dashboard():
         SELECT COUNT(*) FROM prediction_history
         WHERE result = 'Potentially Fraudulent Job'
     """)
+
     fraudulent = cursor.fetchone()[0]
 
     cursor.execute("""
         SELECT COUNT(*) FROM prediction_history
         WHERE result = 'Likely Legitimate Job'
     """)
+
     legitimate = cursor.fetchone()[0]
 
     connection.close()
 
     if total > 0:
+
         fraud_percentage = round((fraudulent / total) * 100, 2)
         legitimate_percentage = round((legitimate / total) * 100, 2)
+
     else:
+
         fraud_percentage = 0
         legitimate_percentage = 0
 
@@ -141,6 +162,10 @@ def dashboard():
         fraud_percentage=fraud_percentage,
         legitimate_percentage=legitimate_percentage
     )
+
+
+# Create database when application starts
+initialize_database()
 
 
 if __name__ == "__main__":
