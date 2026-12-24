@@ -1,114 +1,55 @@
-
 # AI-Based Fake Job Detection System
 
 ## Project Overview
-The AI-Based Fake Job Detection System is a machine learning application designed to identify potentially fraudulent job and internship advertisements.
+The AI-Based Fake Job Detection System is a Machine Learning application designed to identify potentially fraudulent job and internship advertisements.
 
-Users can paste job advertisements into the web application and receive a prediction along with suspicious keyword analysis and explainable AI insights.
+It analyses job advertisement text and predicts whether it is likely legitimate or potentially fraudulent.
 
-## Features
-- Fake job and internship advertisement detection.
-- Machine Learning classification using TF-IDF and Logistic Regression.
-- Model-estimated prediction score.
-- Suspicious keyword analysis.
-- Explainable AI using model feature contributions.
-- Prediction history using SQLite database.
-- Dashboard with prediction statistics.
-- User-friendly Flask web application.
+## Problem Statement
+Online job seekers often encounter fake job advertisements that promise unrealistic salaries, guaranteed selection, or demand registration fees. This project aims to help job seekers recognise suspicious advertisements.
 
 ## Technologies Used
 - Python
-- Pandas
-- NumPy
-- Scikit-learn
+- Machine Learning
 - Flask
-- SQLite
 - HTML
 - CSS
 - JavaScript
-- Joblib
 
-## Project Structure
-```text
-AI-Fake-Job-Detection-System/
-│
-├── model/
-├── templates/
-├── static/
-├── app.py
-├── database.py
-├── explainable_ai.py
-├── inspect_data.py
-├── test_model.py
-├── train_model.py
-├── README.md
-└── .gitignore
-```
+## Features
+- Job advertisement text input
+- Machine Learning-based prediction
+- Fraud score estimation
+- Suspicious keyword identification
+- Prediction history
+- Dashboard and statistics
 
-## Installation and Execution
+## How It Works
+1. User enters a job advertisement.
+2. The application processes the text.
+3. The Machine Learning model analyses the advertisement.
+4. The application displays the prediction.
+5. Suspicious indicators are highlighted.
 
-### 1. Clone the repository
-```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
-```
+## How to Run the Project
 
-### 2. Open the project folder
-```bash
-cd AI-Fake-Job-Detection-System
-```
+1. Clone the repository.
+2. Install the required libraries:
 
-### 3. Create a virtual environment
-```bash
-python -m venv venv
-```
+   `pip install -r requirements.txt`
 
-### 4. Activate the environment
+3. Run the application:
 
-Windows PowerShell:
-```powershell
-.\venv\Scripts\Activate.ps1
-```
+   `python app.py`
 
-### 5. Install required libraries
-```bash
-pip install pandas numpy scikit-learn flask joblib
-```
+4. Open your browser and visit:
 
-### 6. Dataset
-Download the Employment Scam Aegean Dataset and place the CSV file at:
-
-```text
-dataset/jobs.csv
-```
-
-### 7. Train the model (optional)
-```bash
-python train_model.py
-```
-
-### 8. Create the database
-```bash
-python database.py
-```
-
-### 9. Run the application
-```bash
-python app.py
-```
-
-Open your browser and visit:
-
-http://127.0.0.1:5000
-
-## Explainable AI
-The system displays influential terms from the trained Logistic Regression model to help users understand which words contributed towards the predicted class.
-
-It also identifies predefined suspicious phrases using keyword matching.
+   `http://127.0.0.1:5000/`
 
 ## Disclaimer
-The system provides automated predictions and warning indicators. Its results are not proof that a job advertisement is fraudulent or legitimate. Users should independently verify employers and job offers.
+The prediction is an automated Machine Learning estimate. It is not proof that a job advertisement is fraudulent or legitimate. Users should independently verify employers before sharing personal information or making payments.
 
 ## Author
 Syed Shafoora
 
-B.Tech - Computer Science and Engineering
+GitHub: https://github.com/shafoorasyed
