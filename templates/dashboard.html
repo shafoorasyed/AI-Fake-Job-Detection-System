@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Detection Dashboard</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Fake Job Detection Dashboard</h1>
+
+        <p class="subtitle">
+            Overview of job and internship advertisement analysis.
+        </p>
+
+        <div class="dashboard-grid">
+
+            <div class="stat-card total">
+                <h3>Total Advertisements</h3>
+                <p>{{ total }}</p>
+            </div>
+
+            <div class="stat-card fraud">
+                <h3>Potentially Fraudulent</h3>
+                <p>{{ fraudulent }}</p>
+            </div>
+
+            <div class="stat-card legitimate">
+                <h3>Likely Legitimate</h3>
+                <p>{{ legitimate }}</p>
+            </div>
+
+        </div>
+
+        <div class="chart-section">
+
+            <h2>Prediction Statistics</h2>
+
+            <p>Potentially Fraudulent: {{ fraud_percentage }}%</p>
+
+            <div class="progress-bar">
+                <div class="fraud-bar"
+                     style="width: {{ fraud_percentage }}%;">
+                </div>
+            </div>
+
+            <p>Likely Legitimate: {{ legitimate_percentage }}%</p>
+
+            <div class="progress-bar">
+                <div class="legitimate-bar"
+                     style="width: {{ legitimate_percentage }}%;">
+                </div>
+            </div>
+
+        </div>
+
+        <div class="chart-section">
+
+            <h2>Prediction Distribution</h2>
+
+            {% if total > 0 %}
+
+            <canvas id="predictionChart"></canvas>
+
+            {% else %}
+
+            <p>No predictions available yet.</p>
+
+            {% endif %}
+
+        </div>
+
+        <a href="/" class="history-button">
+            Back to Home
+        </a>
+
+        <a href="/history" class="history-button">
+            View Prediction History
+        </a>
+
+    </div>
+
+    {% if total > 0 %}
+
+    <script>
+
+        const fraudulent = {{ fraudulent | tojson }};
+        const legitimate = {{ legitimate | tojson }};
+
+        const chart = document.getElementById("predictionChart");
+
+        new Chart(chart, {
+
+            type: "pie",
+
+            data: {
+
+                labels: [
+                    "Potentially Fraudulent",
+                    "Likely Legitimate"
+                ],
+
+                datasets: [{
+
+                    data: [
+                        fraudulent,
+                        legitimate
+                    ],
+
+                    backgroundColor: [
+                        "#e74c3c",
+                        "#2ecc71"
+                    ],
+
+                    borderWidth: 2
+
+                }]
+
+            },
+
+            options: {
+
+                responsive: true,
+
+                plugins: {
+
+                    legend: {
+                        position: "bottom"
+                    }
+
+                }
+
+            }
+
+        });
+
+    </script>
+
+    {% endif %}
+
+</body>
+</html>

@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Prediction History</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Prediction History</h1>
+
+        <p class="subtitle">
+            View previously checked job and internship advertisements.
+        </p>
+
+        <a href="/" class="back-link">Back to Home</a>
+
+        {% if records %}
+
+        <div class="history-list">
+
+            {% for record in records %}
+
+            <div class="history-card">
+
+                <h3>{{ record[2] }}</h3>
+
+                <p><strong>Prediction Score:</strong> {{ record[3] }}%</p>
+
+                <p><strong>Date:</strong> {{ record[4] }}</p>
+
+                <details>
+                    <summary>View Job Advertisement</summary>
+                    <p>{{ record[1] }}</p>
+                </details>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        {% else %}
+
+        <p class="empty-message">
+            No prediction history available yet.
+        </p>
+
+        {% endif %}
+
+    </div>
+
+</body>
+</html>
