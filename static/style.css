@@ -1,4 +1,111 @@
 
+/* Main page styling */
+body {
+    font-family: Arial, sans-serif;
+    background: #eef2f7;
+    margin: 0;
+    padding: 30px 15px;
+    color: #243b55;
+}
+
+.container {
+    max-width: 850px;
+    margin: auto;
+    padding: 30px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+h1 {
+    color: #243b55;
+}
+
+.subtitle {
+    color: #666;
+    margin-bottom: 25px;
+}
+
+/* Form styling */
+form {
+    text-align: left;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+textarea {
+    width: 100%;
+    min-height: 150px;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    box-sizing: border-box;
+    font-size: 15px;
+    resize: vertical;
+}
+
+button {
+    display: block;
+    width: 100%;
+    margin-top: 15px;
+    padding: 13px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+/* Prediction result */
+.result {
+    margin-top: 25px;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+.fraud {
+    background: #fdecea;
+    border: 1px solid #e74c3c;
+}
+
+.legitimate {
+    background: #eafaf1;
+    border: 1px solid #27ae60;
+}
+
+.score {
+    font-size: 32px;
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+.warning {
+    color: #c0392b;
+    font-weight: bold;
+}
+
+.safe {
+    color: #218c4a;
+    font-weight: bold;
+}
+
+.note {
+    color: #666;
+    font-size: 13px;
+}
+
+/* Keyword analysis */
 .keyword-analysis {
     margin-top: 25px;
     padding: 20px;
@@ -26,4 +133,47 @@
     color: #666;
     font-size: 13px;
     margin-top: 15px;
+}
+
+/* Navigation buttons */
+.navigation-buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+}
+
+.history-button {
+    display: inline-block;
+    padding: 12px 22px;
+    border: 2px solid #2563eb;
+    border-radius: 8px;
+    background: white;
+    color: #2563eb;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s ease;
+}
+
+.history-button:hover {
+    background: #2563eb;
+    color: white;
+}
+
+/* Mobile responsive design */
+@media (max-width: 600px) {
+    .container {
+        padding: 20px 15px;
+    }
+
+    .navigation-buttons {
+        flex-direction: column;
+    }
+
+    .history-button {
+        width: 85%;
+        text-align: center;
+    }
 }
